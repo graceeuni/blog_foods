@@ -6,30 +6,29 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
+	// TODO: 실제 배포 도메인으로 변경 (canonical URL, sitemap, RSS가 이 값을 사용)
 	site: 'https://example.com',
 	integrations: [mdx(), sitemap()],
+	image: {
+		// Unsplash 원격 이미지를 Astro 이미지 최적화 대상으로 허용
+		domains: ['images.unsplash.com'],
+	},
 	fonts: [
 		{
-			provider: fontProviders.local(),
-			name: 'Atkinson',
-			cssVariable: '--font-atkinson',
+			provider: fontProviders.google(),
+			name: 'Noto Serif KR',
+			cssVariable: '--font-serif',
+			weights: [400, 700],
+			styles: ['normal'],
+			fallbacks: ['serif'],
+		},
+		{
+			provider: fontProviders.google(),
+			name: 'Noto Sans KR',
+			cssVariable: '--font-sans',
+			weights: [400, 700],
+			styles: ['normal'],
 			fallbacks: ['sans-serif'],
-			options: {
-				variants: [
-					{
-						src: ['./src/assets/fonts/atkinson-regular.woff'],
-						weight: 400,
-						style: 'normal',
-						display: 'swap',
-					},
-					{
-						src: ['./src/assets/fonts/atkinson-bold.woff'],
-						weight: 700,
-						style: 'normal',
-						display: 'swap',
-					},
-				],
-			},
 		},
 	],
 });

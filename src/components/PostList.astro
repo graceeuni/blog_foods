@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	posts: CollectionEntry<'blog'>[];
+}
+
+const { posts } = Astro.props;
+---
+
+{
+	posts.length === 0 ? (
+		<p class="empty">아직 작성된 글이 없습니다.</p>
+	) : (
+		<ul>
+			{posts.map((post) => (
+				<li>
+					<a href={`/blog/${post.id}/`}>
+						{post.data.heroImage && (
+							<Image
+								width={720}
+								height={480}
+								src={post.data.heroImage}
+								alt={post.data.heroImageAlt ?? post.data.title}
+							/>
+						)}
+						<p class="date">
+							<FormattedDate date={post.data.pubDate} />
+						</p>
+						<h3 class="title">{post.data.title}</h3>
+						<p class="desc">{post.data.description}</p>
+					</a>
+				</li>
+			))}
+		</ul>
+	)
+}
+
+<style>
+	ul {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 3rem 2rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	a {
+		display: block;
+		text-decoration: none;
+		color: inherit;
+	}
+	img {
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		margin-bottom: 1rem;
+		transition: opacity 0.2s ease;
+	}
+	a:hover img {
+		opacity: 0.85;
+	}
+	a:hover .title {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	.date {
+		margin: 0;
+		font-size: 0.8em;
+		color: rgb(var(--gray));
+	}
+	.title {
+		margin: 0.2rem 0 0.4rem;
+	}
+	.desc {
+		margin: 0;
+		font-size: 0.9em;
+		color: rgb(var(--gray));
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+	.empty {
+		color: rgb(var(--gray));
+		text-align: center;
+		padding: 3em 0;
+	}
+	@media (max-width: 720px) {
+		ul {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
